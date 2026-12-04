@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MD TRANS · Réservation de transport privé à Dakar</title>
+<meta name="description" content="Réservez votre trajet à Dakar : aéroport AIBD, voyages, mise à disposition, navette mensuelle. Prix annoncé avant le départ.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFE3CB;--ink:#0E1A2B;--card:#E6D5B3;--mut:#4A5568;--acc:#A30D25;--btn:#0E1A2B;--btnt:#EFE3CB;--line:#0E1A2B33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E1A2B;--ink:#EFE3CB;--card:#16263B;--mut:#B9C0CC;--acc:#E8B4A8;--btn:#C8102E;--btnt:#FFFFFF;--line:#EFE3CB33}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E1A2B;--ink:#EFE3CB;--card:#16263B;--mut:#B9C0CC;--acc:#E8B4A8;--btn:#C8102E;--btnt:#FFFFFF;--line:#EFE3CB33}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+a{color:inherit}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+section{padding:48px 0}
+.k{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+h2{font-size:clamp(32px,8vw,46px);margin-bottom:20px}
+em{color:var(--acc)}
+.hero{background:#0E1A2B;color:#EFE3CB;padding:28px 0 52px;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;right:-120px;bottom:-140px;width:340px;height:340px;border-radius:50%;background:#C8102E;opacity:.95}
+.hero .w{position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:44px}
+.top b{letter-spacing:.2em;font-size:13px}
+.hero h1{font-size:clamp(44px,13vw,76px);margin-bottom:18px}
+.hero h1 em{color:#EFE3CB;font-style:italic}
+.hero p{max-width:440px;font-size:18px;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--btn);color:var(--btnt);font:800 16px Manrope,sans-serif;padding:15px 24px;border:0;border-radius:999px;text-decoration:none;cursor:pointer;min-height:50px}
+.hero .btn{background:#EFE3CB;color:#0E1A2B}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:14px;font-weight:600}
+.trust span::before{content:"✓ ";color:#E8B4A8}
+.grid{display:grid;gap:14px}
+.card{background:var(--card);padding:20px 22px;border-radius:14px}
+.card h3{font-size:24px;margin-bottom:4px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.price{font:500 28px "Bodoni Moda",serif;margin-top:10px;color:var(--ink)}
+.price small{font:600 13px Manrope;color:var(--mut)}
+form{display:grid;gap:16px}
+.row{display:grid;gap:16px}
+@media(min-width:600px){.row{grid-template-columns:1fr 1fr}.grid.g2{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:13px 14px;width:100%;min-height:50px}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.est{background:var(--card);border-radius:14px;padding:18px 20px}
+.est b{display:block;font:500 30px "Bodoni Moda",serif}
+.est p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+#out{display:none;border:2px solid var(--ink);border-radius:14px;padding:20px}
+#out pre{white-space:pre-wrap;font:14px/1.5 Manrope,sans-serif;margin:0 0 16px;background:var(--card);padding:14px;border-radius:10px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.safe{background:#0E1A2B;color:#EFE3CB;border-radius:18px;padding:28px 24px}
+.safe .k{color:#E8B4A8}.safe h2{color:#EFE3CB}.safe em{color:#E8B4A8}
+.safe ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.safe li{padding-left:28px;position:relative}
+.safe li::before{content:"✓";position:absolute;left:0;color:#E8B4A8;font-weight:800}
+.ct{display:grid;gap:12px}
+.ct a{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:600;padding:12px 16px;background:var(--card);border-radius:12px;min-height:52px}
+.ic{width:30px;height:30px;flex:none}
+footer{padding:30px 0 40px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wa" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366"/><circle cx="12" cy="11.8" r="6.8" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5.2 19.2l.8-4.4 3 2.8z" fill="#fff"/><path d="M9.6 9.2c.3 2.6 2.4 4.7 5 5.1l.9-1.1-1.7-.9-.8.6c-.9-.4-1.7-1.2-2.1-2.1l.6-.8-.9-1.7z" fill="#fff"/></symbol>
+<symbol id="ph" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#0E1A2B"/><path transform="translate(-3 -3) scale(1.25)" d="M9.6 9.2c.3 2.6 2.4 4.7 5 5.1l.9-1.1-1.7-.9-.8.6c-.9-.4-1.7-1.2-2.1-2.1l.6-.8-.9-1.7z" fill="#EFE3CB"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#D62976"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="16.2" cy="7.8" r=".9" fill="#fff"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.3 20v-7h2.3l.4-2.7h-2.7V8.6c0-.8.2-1.3 1.3-1.3H16V4.9c-.2 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2H8.3V13h2.3v7z" fill="#fff"/></symbol>
+</svg>
+
+<header class="hero">
+<div class="w">
+<div class="top">
+<svg width="46" height="46" viewBox="0 0 520 520" role="img" aria-label="Logo MD TRANS"><circle cx="260" cy="260" r="250" fill="#0E1A2B" stroke="#EFE3CB" stroke-width="8"/><circle cx="260" cy="260" r="228" fill="none" stroke="#C8102E" stroke-width="5"/><text x="260" y="300" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="170" fill="#EFE3CB">MD</text><rect x="190" y="332" width="140" height="6" fill="#C8102E"/><text x="268" y="384" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="34" letter-spacing="14" fill="#EFE3CB">TRANS</text></svg>
+<b>MD TRANS</b>
+</div>
+<p class="k" style="color:#E8B4A8">Transport privé · Dakar</p>
+<h1>Montez à bord,<br><em>détendez-vous.</em></h1>
+<p>Climatisée, spacieuse, tout à bord : installez-vous, je m’occupe du reste. Votre prix est annoncé avant le départ.</p>
+<a class="btn" href="#reserver">Réserver mon trajet</a>
+<div class="trust"><span>Prix confirmé avant le départ</span><span>Réponse sur WhatsApp</span><span>Paiement Wave ou Orange Money</span></div>
+</div>
+</header>
+
+<main>
+<section id="tarifs"><div class="w">
+<p class="k">Services et tarifs</p>
+<h2>Des prix <em>clairs.</em></h2>
+<div class="grid g2">
+<div class="card"><h3>Dakar – AIBD</h3><p>Aller simple. Hors péage et stationnement payant à l’aéroport.</p><div class="price">25 000 <small>F CFA</small></div></div>
+<div class="card"><h3>Dakar – AIBD – Dakar</h3><p>Aller-retour, pour partir et revenir l’esprit tranquille.</p><div class="price">30 000 <small>F CFA</small></div></div>
+<div class="card"><h3>Saly · Mbour · Touba · Tivaouane</h3><p>Voyages longue distance, tarif selon la distance et la durée.</p><div class="price">Sur devis</div></div>
+<div class="card"><h3>Mise à disposition</h3><p>Demi-journée ou journée complète, tarif négocié avec vous.</p><div class="price">Sur devis</div></div>
+<div class="card"><h3>Navette mensuelle</h3><p>Trajet régulier, tarif négocié selon le trajet et la fréquence.</p><div class="price">Sur devis</div></div>
+<div class="card"><h3>Une autre destination ?</h3><p>Écrivez-moi : le trajet se construit avec vous, à votre mesure.</p></div>
+</div>
+</div></section>
+
+<section id="reserver" style="padding-top:8px"><div class="w">
+<p class="k">Réservation</p>
+<h2>Votre trajet, <em>en 1 minute.</em></h2>
+<form id="f" novalidate>
+<label>Service
+<select id="svc" required>
+<option value="">Choisissez un service…</option>
+<option value="aibd">Dakar – AIBD (aller simple)</option>
+<option value="aibd2">Dakar – AIBD – Dakar (aller-retour)</option>
+<option value="voy">Voyage : Saly, Mbour, Touba ou Tivaouane</option>
+<option value="dispo">Mise à disposition (demi-journée ou journée)</option>
+<option value="nav">Navette mensuelle</option>
+<option value="autre">Autre demande</option>
+</select></label>
+<div class="est" aria-live="polite"><p style="margin:0;font-size:13px;font-weight:800;letter-spacing:.15em;text-transform:uppercase">Estimation</p><b id="pr">–</b><p id="pn">Choisissez un service pour voir le tarif. Le prix final vous est toujours confirmé par message avant le départ.</p></div>
+<div class="row">
+<label>Nom complet<input id="nm" autocomplete="name" required></label>
+<label>Votre numéro WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+221 …" required></label>
+</div>
+<div class="row">
+<label>Date<input id="dt" type="date" required></label>
+<label>Heure<input id="hr" type="time" required></label>
+</div>
+<div class="row">
+<label>Lieu de départ<input id="dep" placeholder="Quartier, adresse ou hôtel" required></label>
+<label>Destination<input id="dest" placeholder="Où souhaitez-vous aller ?" required></label>
+</div>
+<div class="row">
+<label>Passagers (5 places)<input id="pax" type="number" min="1" max="5" value="1" required></label>
+<label>N° de vol (si aéroport)<input id="vol" placeholder="Facultatif"></label>
+</div>
+<label>Comment souhaitez-vous payer ?
+<select id="pay" required>
+<option value="">Choisissez…</option>
+<option>Wave</option><option>Orange Money</option>
+</select></label>
+<label>Remarques<textarea id="rem" placeholder="Bagages, siège enfant, arrêt en chemin, toute demande particulière…"></textarea></label>
+<button class="btn" type="submit">Préparer ma demande</button>
+</form>
+<div id="out" tabindex="-1" aria-live="polite">
+<p class="k">Dernière étape</p>
+<h3 style="font-size:28px;margin-bottom:10px">Votre demande est prête.</h3>
+<p style="margin-top:0">Vérifiez le message ci-dessous, puis envoyez-le sur WhatsApp. Je vous réponds avec le prix confirmé et ma disponibilité.</p>
+<pre id="msg"></pre>
+<div class="acts"><a class="btn" id="wal" target="_blank" rel="noopener noreferrer" href="#"><svg class="ic"><use href="#wa"/></svg>Envoyer sur WhatsApp</a><button class="btn ghost" id="cp" type="button">Copier le message</button></div>
+<p id="cps" style="font-size:14px;color:var(--mut);margin:12px 0 0"></p>
+</div>
+</div></section>
+
+<section><div class="w">
+<div class="safe" id="securite">
+<p class="k">Paiement et sécurité</p>
+<h2>Voyagez <em>l’esprit tranquille.</em></h2>
+<ul>
+<li>Cette page ne collecte et n’enregistre rien : votre demande part directement par WhatsApp, vers moi seul.</li>
+<li>Aucun paiement n’est demandé sur cette page. Vous payez après confirmation écrite du prix.</li>
+<li>Paiement uniquement par Wave Business « MD TRANS » ou Orange Money au 78 488 28 33.</li>
+<li>Je ne vous demanderai jamais votre code secret ni votre code PIN.</li>
+<li>Un doute sur un message reçu ? Appelez-moi directement au 78 488 28 33 avant de payer.</li>
+</ul>
+</div>
+</div></section>
+
+<section><div class="w">
+<p class="k">Mes engagements</p>
+<h2>Ma promesse, <em>en six points.</em></h2>
+<div class="grid g2">
+<div class="card"><h3>Ponctualité</h3><p>Je suis à l’heure et je vous préviens à mon arrivée.</p></div>
+<div class="card"><h3>Confort</h3><p>Climatisation, eau, chargeur, grand coffre : tout est prévu.</p></div>
+<div class="card"><h3>Prix annoncé</h3><p>Le tarif est confirmé avant le départ. Pas de mauvaise surprise.</p></div>
+<div class="card"><h3>Flexibilité</h3><p>Votre rythme, vos arrêts, vos besoins : je m’adapte.</p></div>
+<div class="card"><h3>Langues</h3><p>Français, English, Wolof et un peu d’Español.</p></div>
+<div class="card"><h3>Jour et nuit</h3><p>Vos trajets ne suivent pas les horaires de bureau, moi non plus.</p></div>
+</div>
+</div></section>
+
+<section id="contact" style="padding-top:8px"><div class="w">
+<p class="k">Contact direct</p>
+<h2>Parlons de <em>votre trajet.</em></h2>
+<div class="ct">
+<a href="https://wa.me/221768721892" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#wa"/></svg>WhatsApp Business · +221 76 872 18 92</a>
+<a href="tel:+221784882833"><svg class="ic"><use href="#ph"/></svg>Appels · +221 78 488 28 33</a>
+<a href="https://www.instagram.com/Ghost__md_" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#ig"/></svg>Instagram · @Ghost__md_</a>
+<div style="display:flex;align-items:center;gap:14px;font-weight:600;padding:12px 16px;background:var(--card);border-radius:12px;min-height:52px"><svg class="ic"><use href="#fb"/></svg>Facebook · Mouhamadou DIA</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="w">MD TRANS · Mouhamadou DIA, chauffeur indépendant · Dakar, Sénégal<br>Paiement : Wave Business « MD TRANS » ou Orange Money.</div></footer>
+
+<script>
+var S={
+aibd:["Dakar – AIBD (aller simple)","25 000 F CFA","Hors péage et stationnement payant à l’aéroport, à régler selon les frais réels."],
+aibd2:["Dakar – AIBD – Dakar (aller-retour)","30 000 F CFA","Je vous confirme par message ce qui est inclus (péage, stationnement) avant le départ."],
+voy:["Voyage Saly / Mbour / Touba / Tivaouane","Sur devis","Tarif défini avec vous selon la distance et la durée. Réponse rapide sur WhatsApp."],
+dispo:["Mise à disposition (demi-journée ou journée)","Sur devis","Tarif négocié selon le trajet et la durée."],
+nav:["Navette mensuelle","Sur devis","Tarif négocié selon le trajet et la fréquence."],
+autre:["Autre demande","Sur devis","Dites-moi ce dont vous avez besoin, on s’arrange."]};
+var $=function(i){return document.getElementById(i)};
+try{var d=new Date(),m=d.getMonth()+1,j=d.getDate();$("dt").min=d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(j<10?"0":"")+j}catch(e){}
+$("svc").addEventListener("change",function(){var s=S[this.value];$("pr").textContent=s?s[1]:"–";$("pn").textContent=s?s[2]+" Le prix final vous est toujours confirmé avant le départ.":"Choisissez un service pour voir le tarif. Le prix final vous est toujours confirmé par message avant le départ."});
+var txt="";
+$("f").addEventListener("submit",function(e){
+e.preventDefault();
+var f=this,bad=null,ids=["svc","nm","tel","dt","hr","dep","dest","pax","pay"];
+ids.forEach(function(i){var el=$(i);el.removeAttribute("aria-invalid");if(!bad&&!el.checkValidity()){bad=el}});
+if(bad){bad.setAttribute("aria-invalid","true");bad.reportValidity();bad.focus();return}
+var s=S[$("svc").value],v=function(i){return $(i).value.trim()};
+var L=["Bonjour MD TRANS, je souhaite réserver un trajet :","• Service : "+s[0],"• Date : "+v("dt")+" à "+v("hr"),"• Départ : "+v("dep"),"• Destination : "+v("dest"),"• Passagers : "+v("pax")];
+if(v("vol"))L.push("• N° de vol : "+v("vol"));
+L.push("• Paiement souhaité : "+v("pay"));
+if(v("rem"))L.push("• Remarques : "+v("rem"));
+L.push("• Estimation affichée : "+s[1],"","Nom : "+v("nm"),"Mon numéro : "+v("tel"),"Merci !");
+txt=L.join("\n");
+$("msg").textContent=txt;
+$("wal").href="https://wa.me/221768721892?text="+encodeURIComponent(txt);
+$("cps").textContent="";
+var o=$("out");o.style.display="block";o.scrollIntoView({behavior:"smooth",block:"start"});o.focus({preventScroll:true})});
+$("cp").addEventListener("click",function(){
+var done=function(ok){$("cps").textContent=ok?"Message copié. Collez-le dans WhatsApp au +221 76 872 18 92.":"Copie impossible ici : sélectionnez le texte ci-dessus et copiez-le."};
+try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}});
+</script>
+</body>
+</html>
